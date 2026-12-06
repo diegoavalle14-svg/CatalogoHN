@@ -785,6 +785,10 @@ function ProductCard({ product, categoryMeta, brandMeta, branches, quantities, o
       </div>
       <div className="branch-qty">
         <div className="product-stock-row">
+          <div className="price-line">
+            {product.en_promocion && oldPrice > currentPrice && <span>{money(oldPrice)}</span>}
+            <b className={product.en_promocion ? 'promo-price' : ''}>{money(currentPrice)}</b>
+          </div>
           <span className={`stock-pill ${stock.tone}`}>{stock.label}</span>
         </div>
         {availableBranches.length === 0 && (
@@ -794,22 +798,14 @@ function ProductCard({ product, categoryMeta, brandMeta, branches, quantities, o
             </button>
           </div>
         )}
-        {availableBranches.map((branch, index) => {
+        {availableBranches.map((branch) => {
           const branchId = branch.id;
-          const draft = draftFor(branchId);
-          const branchLabel = branch.letra || branch.codigo || branch.nombre || 'Sucursal';
-          const branchTitle = [branchLabel, branch.nombre, branch.direccion].filter(Boolean).join(' · ');
-          const isFirstBranch = index === 0;
+          const branchLabel = branch.nombre || branch.codigo || branch.letra || 'Sucursal';
+          const branchTitle = [branch.nombre, branch.direccion].filter(Boolean).join(' · ') || branchLabel;
           return (
             <div className="product-cart-control" key={branchId}>
               <div className="branch-price-row">
                 <span className="branch-code" title={branchTitle}>{branchLabel}</span>
-                {isFirstBranch && (
-                  <div className="price-line">
-                    {product.en_promocion && oldPrice > currentPrice && <span>{money(oldPrice)}</span>}
-                    <b className={product.en_promocion ? 'promo-price' : ''}>{money(currentPrice)}</b>
-                  </div>
-                )}
               </div>
               <div className="quantity-stepper" aria-label={`Cantidad para ${product.sku} en ${branchLabel}`}>
                 <button type="button" onClick={() => stepDraft(branchId, -1)} disabled={!canOrder || (Number(draftFor(branchId)) || 0) <= 0} aria-label={`Restar cantidad para ${branchLabel}`}>-</button>

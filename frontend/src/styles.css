@@ -1035,10 +1035,21 @@ button {
 
 .product-stock-row {
   display: flex;
+  flex-wrap: wrap-reverse;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between;
+  gap: 4px 6px;
   width: 100%;
   margin-bottom: 3px;
+}
+
+.product-stock-row .stock-pill {
+  margin-left: auto;
+}
+
+.product-stock-row .price-line {
+  justify-content: flex-start;
+  justify-self: start;
 }
 
 .stock-pill {
@@ -1184,10 +1195,11 @@ button {
 }
 
 .branch-price-row {
-  display: grid;
-  grid-template-columns: 26px 1fr;
+  display: flex;
   align-items: center;
+  justify-content: flex-start;
   gap: 6px;
+  min-width: 0;
 }
 
 .product-cart-control .quantity-stepper {
@@ -1199,21 +1211,22 @@ button {
 }
 
 .branch-code {
-  width: 24px;
-  min-width: 24px;
-  max-width: 24px;
-  height: 22px;
-  display: inline-grid;
-  place-items: center;
-  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 22px;
+  height: auto;
   border-radius: 4px;
   background: #050505;
   color: var(--yellow);
-  padding: 0;
-  font-size: 10px;
-  font-weight: 900;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  padding: 3px 7px;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.25;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .quantity-stepper {
@@ -8556,7 +8569,7 @@ html:has(.landing-screen) body {
 
   .price-line b { font-size: 14px !important; }
   .price-line span { font-size: 11px !important; }
-  .branch-price-row { grid-template-columns: 24px 1fr; gap: 5px; }
+  .branch-price-row { gap: 5px; }
 
 
   .superadmin-top-header {
@@ -8943,7 +8956,6 @@ html:has(.landing-screen) body {
   }
 
   .branch-price-row {
-    grid-template-columns: 22px 1fr;
     gap: 5px;
   }
 
@@ -8952,11 +8964,11 @@ html:has(.landing-screen) body {
   }
 
   .branch-code {
-    width: 22px;
-    min-width: 22px;
-    max-width: 22px;
-    padding-inline: 0;
-    font-size: 9px;
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+    padding: 2px 6px;
+    font-size: 10px;
   }
 
   .quantity-stepper {
@@ -9006,7 +9018,6 @@ html:has(.landing-screen) body {
   }
 
   .branch-price-row {
-    grid-template-columns: 26px 1fr;
     gap: 5px;
   }
 
@@ -9030,7 +9041,6 @@ html:has(.landing-screen) body {
   }
 
   .branch-price-row {
-    grid-template-columns: 26px 1fr;
     gap: 4px;
   }
 
